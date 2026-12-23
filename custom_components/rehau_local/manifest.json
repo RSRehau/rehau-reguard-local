@@ -1,14 +1,20 @@
 {
   "domain": "rehau_local",
   "name": "REHAU RE.GUARD 2.0 (lokal)",
-  "version": "0.1.0",
-  "config_flow": true,
-  "documentation": "https://github.com/RSRehau/rehau-reguard-local",
-  "iot_class": "local_polling",
-  "requirements": [],
+  "categories": [
+    "water.meters_leak_detection"
+  ],
   "codeowners": [
     "@RSRehau"
   ],
+  "config_flow": true,
+  "connectivity": [
+    "network"
+  ],
+  "documentation": "https://github.com/RSRehau/rehau-reguard-local",
   "integration_type": "device",
-  "issue_tracker": "https://github.com/RSRehau/rehau-reguard-local/issues"
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/RSRehau/rehau-reguard-local/issues",
+  "requirements": [],
+  "version": "0.1.0"
 }
