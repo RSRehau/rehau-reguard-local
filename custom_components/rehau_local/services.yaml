@@ -1,0 +1,48 @@
+set_presence:
+  fields:
+    target:
+      required: true
+      selector:
+        select:
+          options:
+            - "Anwesend"
+            - "Abwesend"
+    host:
+      selector:
+        text: {}
+    confirm:
+      required: true
+      selector:
+        boolean: {}
+set_valve:
+  fields:
+    target:
+      required: true
+      selector:
+        select:
+          options:
+            - "Offen"
+            - "Geschlossen"
+    host:
+      selector:
+        text: {}
+    confirm:
+      required: true
+      selector:
+        boolean: {}
+set_temporary_deactivation:
+  fields:
+    target:
+      required: true
+      selector:
+        select:
+          options:
+            - "Temporär"
+            - "Reaktivieren"
+    host:
+      selector:
+        text: {}
+    confirm:
+      required: true
+      selector:
+        boolean: {}

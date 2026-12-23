@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+secrets.yaml
+configuration.yaml
+.storage/
+*.log
+Testbericht*.txt
+*.zip

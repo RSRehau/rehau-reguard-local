@@ -1,0 +1,78 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "REHAU RE.GUARD 2.0",
+        "description": "Enter local IP address. Read-only by default.",
+        "data": {
+          "host": "Local IPv4 address"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Invalid private IPv4 address.",
+      "cannot_connect": "Unable to read device."
+    },
+    "abort": {
+      "already_configured": "Already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Enable control",
+        "description": "For deliberate confirmed administrator actions on site only. No automatic reopening. Manufacturer app remains authoritative.",
+        "data": {
+          "enable_control": "Allow manual control"
+        }
+      }
+    }
+  },
+  "services": {
+    "set_presence": {
+      "name": "Change presence",
+      "description": "Change presence with the valve open and device in normal mode.",
+      "fields": {
+        "target": {
+          "name": "Target"
+        },
+        "host": {
+          "name": "Device IP (optional)"
+        },
+        "confirm": {
+          "name": "Checked on site and explicitly confirmed"
+        }
+      }
+    },
+    "set_valve": {
+      "name": "Control valve",
+      "description": "Open or close the valve deliberately on site. Never open after an unexplained closure.",
+      "fields": {
+        "target": {
+          "name": "Target"
+        },
+        "host": {
+          "name": "Device IP (optional)"
+        },
+        "confirm": {
+          "name": "Checked on site and explicitly confirmed"
+        }
+      }
+    },
+    "set_temporary_deactivation": {
+      "name": "Temporary deactivation",
+      "description": "Suspend leak protection temporarily or restore it. Set the duration in the REHAU app first. Monitor on site.",
+      "fields": {
+        "target": {
+          "name": "Target"
+        },
+        "host": {
+          "name": "Device IP (optional)"
+        },
+        "confirm": {
+          "name": "Checked on site and explicitly confirmed"
+        }
+      }
+    }
+  }
+}

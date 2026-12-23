@@ -1,0 +1,78 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "REHAU RE.GUARD 2.0",
+        "description": "Lokale IP-Adresse eingeben. Standardmäßig nur lesen.",
+        "data": {
+          "host": "Lokale IPv4-Adresse"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Ungültige private IPv4-Adresse.",
+      "cannot_connect": "Gerät nicht lesbar."
+    },
+    "abort": {
+      "already_configured": "Bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Steuerung freigeben",
+        "description": "Nur für bewusst bestätigte Administrator-Aktionen vor Ort. Keine automatische Wiederöffnung. Hersteller-App bleibt maßgeblich.",
+        "data": {
+          "enable_control": "Manuelle Steuerung erlauben"
+        }
+      }
+    }
+  },
+  "services": {
+    "set_presence": {
+      "name": "Anwesenheit ändern",
+      "description": "Anwesenheit umschalten; nur bei offenem Ventil und regulärem Betrieb.",
+      "fields": {
+        "target": {
+          "name": "Zielzustand"
+        },
+        "host": {
+          "name": "Geräte-IP (optional)"
+        },
+        "confirm": {
+          "name": "Vor Ort geprüft und bewusst bestätigen"
+        }
+      }
+    },
+    "set_valve": {
+      "name": "Ventil steuern",
+      "description": "Ventil bewusst vor Ort öffnen oder schließen. Nie bei unklarer Ursache einer Schließung öffnen.",
+      "fields": {
+        "target": {
+          "name": "Zielzustand"
+        },
+        "host": {
+          "name": "Geräte-IP (optional)"
+        },
+        "confirm": {
+          "name": "Vor Ort geprüft und bewusst bestätigen"
+        }
+      }
+    },
+    "set_temporary_deactivation": {
+      "name": "Temporäre Deaktivierung",
+      "description": "Leckageschutz zeitweise aussetzen oder reaktivieren. Dauer vorher in der REHAU-App einstellen. Vor Ort überwachen.",
+      "fields": {
+        "target": {
+          "name": "Zielzustand"
+        },
+        "host": {
+          "name": "Geräte-IP (optional)"
+        },
+        "confirm": {
+          "name": "Vor Ort geprüft und bewusst bestätigen"
+        }
+      }
+    }
+  }
+}
