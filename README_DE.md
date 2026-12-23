@@ -1,5 +1,5 @@
 # REHAU RE.GUARD 2.0 – lokale Home-Assistant-Integration (inoffiziell)
-Version 0.1.0 · Öffentlicher Freigabeentwurf (noch kein offizieller Release)
+Version 0.1.0
 
 [English documentation](README.md) · [Bekannte Einschränkungen](BEKANNTE_EINSCHRAENKUNGEN.md) · [MIT-Lizenz](LICENSE)
 
@@ -27,7 +27,18 @@ Die drei Aktionen akzeptieren ausschließlich ihre Zielzustände; keine Dauer od
 
 Hersteller-Anleitung: https://www.rehau.com/downloads/796562/re-guard.pdf (insbesondere Kap. 04.04 und 05.01.03). Laut Anleitung setzt die temporäre Deaktivierung die Schutzfunktion vorübergehend außer Kraft; der automatisch endende Normalbetrieb ist Herstellerbeschreibung und wurde im Projekt nicht durch einen vollständigen realen Zeitablauf nachgeprüft.
 
-## Installation allgemein
-Ordner `custom_components/rehau_local` in das HA-Konfigurationsverzeichnis kopieren, HA neu starten, Integration über Geräte & Dienste hinzufügen. Diese Version benötigt keine externen Python-Pakete außer den von Home Assistant bereitgestellten. Konfiguration per IP; keine automatische Suche. Getestet mit HA Core 2026.12.3 und HA OS 18.4 (RC2/RC3). Die finale Paketversion benötigt noch einen Installations-Smoke-Test.
+## Installation
 
-Die Integration ist kostenlos und quelloffen (MIT). Das Icon 04 liegt im Integrationsordner unter `brand/`. Die Marketplace-Veröffentlichung steht noch aus.
+### Empfohlen: Home Assistant Marketplace
+
+[Im Marketplace öffnen](https://my.home-assistant.io/redirect/marketplace_repository/?owner=RSRehau&repository=rehau-reguard-local&category=integration)
+
+Falls der Link nicht funktioniert: Einstellungen → Marketplace → Benutzerdefinierte Repositorys im Menü öffnen. `https://github.com/RSRehau/rehau-reguard-local` als Integration hinzufügen und installieren. GitHub bei Bedarf autorisieren. HA bei Aufforderung neu starten. Anschließend unter Einstellungen → Geräte & Dienste → Integration hinzufügen nach REHAU suchen und die private IPv4-Adresse des Geräts eingeben. Keine automatische Gerätesuche. Die Aufnahme in den öffentlichen Katalog steht noch aus.
+
+### Alternative: manuelle Installation
+
+Ordner `custom_components/rehau_local` in das HA-Konfigurationsverzeichnis kopieren, HA neu starten und Integration wie oben beschrieben hinzufügen.
+
+Getestet mit HA Core 2026.12.3, HA OS 18.4 und Firmware `2.7.2 $3100.1021 2 19` (RC2/RC3). Marketplace-Installation, Übernahme der bestehenden Konfiguration sowie Neueinrichtung mit IP-Adresse und Sensorwerten wurden für 0.1.0 auf der Testinstallation bestätigt. Keine externen Python-Pakete erforderlich.
+
+Die Integration ist kostenlos und quelloffen (MIT). Das Icon 04 liegt im Integrationsordner unter `brand/`. Die öffentliche Marketplace-Kataloglistung steht noch aus.

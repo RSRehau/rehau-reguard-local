@@ -1,10 +1,21 @@
 # REHAU RE.GUARD 2.0 – unofficial local Home Assistant integration
-Version 0.1.0 — public release candidate; no final tagged release yet.
+Version 0.1.0
 
 [Deutsch](README_DE.md) · [Known limitations (German)](BEKANNTE_EINSCHRAENKUNGEN.md) · [MIT license](LICENSE)
 
 ## Installation
-Copy `custom_components/rehau_local` into your HA configuration directory, restart HA, then add the integration under Devices & services using the device's private IPv4 address. No discovery or external Python dependencies. Tested on HA Core 2026.12.3, HA OS 18.4, firmware `2.7.2 $3100.1021 2 19` (RC2/RC3). Other firmware is not validated; writes are restricted to the tested firmware. Final package installation has not yet been smoke-tested.
+
+### Recommended: Home Assistant Marketplace
+
+[Open in Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=RSRehau&repository=rehau-reguard-local&category=integration)
+
+If the link does not open your Home Assistant, go to Settings → Marketplace, choose Custom repositories from the menu, add `https://github.com/RSRehau/rehau-reguard-local` as an integration, and install it. Authorize GitHub if prompted. Restart Home Assistant if requested. Then go to Settings → Devices & services → Add integration, search for REHAU and enter the device's private IPv4 address. The integration does not discover devices automatically. The public catalog listing is pending.
+
+### Alternative: manual installation
+
+Copy `custom_components/rehau_local` into your HA configuration directory, restart HA and add the integration as described above.
+
+Tested on HA Core 2026.12.3, HA OS 18.4, firmware `2.7.2 $3100.1021 2 19` (RC2/RC3). The 0.1.0 Marketplace installation, configuration retention and fresh setup with sensor readings were confirmed on the test instance. Other firmware is not validated; writes are restricted to the tested firmware. No external Python dependencies.
 
 ## Features
 Read total water consumption, flow, pressure, temperature, backup battery, firmware, error/event codes, valve position, presence and temporary deactivation. Read presence/absence limits, stored deactivation duration and automatic absence settings. Flow limit scaling is unverified and displayed as raw values.
