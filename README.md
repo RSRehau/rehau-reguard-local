@@ -1,5 +1,5 @@
 # REHAU RE.GUARD 2.0 – unofficial local Home Assistant integration
-Version 0.1.0
+Version 0.1.1
 
 [Deutsch](README_DE.md) · [Known limitations (German)](BEKANNTE_EINSCHRAENKUNGEN.md) · [MIT license](LICENSE)
 
@@ -9,7 +9,7 @@ Version 0.1.0
 
 [Open in Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=RSRehau&repository=rehau-reguard-local&category=integration)
 
-If the link does not open your Home Assistant, go to Settings → Marketplace, choose Custom repositories from the menu, add `https://github.com/RSRehau/rehau-reguard-local` as an integration, and install it. Authorize GitHub if prompted. Restart Home Assistant if requested. Then go to Settings → Devices & services → Add integration, search for REHAU and enter the device's private IPv4 address. The integration does not discover devices automatically. The public catalog listing is pending.
+If the link does not open your Home Assistant, go to Settings → Marketplace, choose Custom repositories from the menu, add `https://github.com/RSRehau/rehau-reguard-local` as an integration, and install it. Authorize GitHub if prompted. Restart Home Assistant if requested. Then go to Settings → Devices & services → Add integration, search for REHAU and enter the device's private IPv4 address. The integration does not discover devices automatically. The repository was accepted into the default HACS catalog; availability depends on the catalog refresh.
 
 ### Alternative: manual installation
 
@@ -38,4 +38,9 @@ Drip leak test scheduling worked via the app but not reliably locally. Manual te
 
 Unofficial project, not endorsed by REHAU. Not a substitute for the device, maintenance or manufacturer app. Manufacturer manual: https://www.rehau.com/downloads/796562/re-guard.pdf
 
-The integration is free and open source under the MIT license. Its original icon is included in the integration directory under `brand/`. Marketplace listing is pending.
+The integration is free and open source under the MIT license. Its original icon is included in the integration directory under `brand/`. The repository was accepted into the default HACS catalog.
+
+## Reconfigure IP
+Open the entry menu in Settings → Devices & services → Reconfigure. Enter the new private IPv4 address and independently verified LPRG device identifier. Both documented status labels must agree. Existing entry/entity/device identifiers and options are preserved. No device writes during reconfiguration. A failed reload retains the verified connection configuration; retry reload instead of removing the entry.
+
+The LPRG identifier is the documented device identifier, not a MAC address or cryptographic proof. Confirm it independently from device records or the existing verified status, not just the new address. The historical IP remains reserved as the original unique ID; do not remove an entry to reuse it. Duplicate prevention covers known configured hosts and identities, not undiscovered/unreachable legacy hardware. Existing unbound entries remain compatible; a device without the documented identifier cannot be safely reconfigured. Use DHCP reservations if possible. No real-device writes were performed for the 0.1.1 development. The final 0.1.1 VirtualBox simulator acceptance confirmed 23 retained entities, nine registry checks at each of two addresses, successful round-trip IP reconfiguration, rejection of an occupied address with two distinct simulator identities, unchanged registry/configuration fingerprints for both simulated entries, and the observed pressure history. The integration passed 96 offline tests; the separate simulator harness passed 12 tests. The simulated tests do not establish real-hardware write behavior or gap-free sampling.

@@ -1,5 +1,5 @@
 # REHAU RE.GUARD 2.0 – lokale Home-Assistant-Integration (inoffiziell)
-Version 0.1.0
+Version 0.1.1
 
 [English documentation](README.md) · [Bekannte Einschränkungen](BEKANNTE_EINSCHRAENKUNGEN.md) · [MIT-Lizenz](LICENSE)
 
@@ -33,7 +33,7 @@ Hersteller-Anleitung: https://www.rehau.com/downloads/796562/re-guard.pdf (insbe
 
 [Im Marketplace öffnen](https://my.home-assistant.io/redirect/marketplace_repository/?owner=RSRehau&repository=rehau-reguard-local&category=integration)
 
-Falls der Link nicht funktioniert: Einstellungen → Marketplace → Benutzerdefinierte Repositorys im Menü öffnen. `https://github.com/RSRehau/rehau-reguard-local` als Integration hinzufügen und installieren. GitHub bei Bedarf autorisieren. HA bei Aufforderung neu starten. Anschließend unter Einstellungen → Geräte & Dienste → Integration hinzufügen nach REHAU suchen und die private IPv4-Adresse des Geräts eingeben. Keine automatische Gerätesuche. Die Aufnahme in den öffentlichen Katalog steht noch aus.
+Falls der Link nicht funktioniert: Einstellungen → Marketplace → Benutzerdefinierte Repositorys im Menü öffnen. `https://github.com/RSRehau/rehau-reguard-local` als Integration hinzufügen und installieren. GitHub bei Bedarf autorisieren. HA bei Aufforderung neu starten. Anschließend unter Einstellungen → Geräte & Dienste → Integration hinzufügen nach REHAU suchen und die private IPv4-Adresse des Geräts eingeben. Keine automatische Gerätesuche. Die Aufnahme in den öffentlichen Katalog ist bestätigt (PR #17076); Die Anzeige hängt von der Katalogaktualisierung ab.
 
 ### Alternative: manuelle Installation
 
@@ -41,4 +41,9 @@ Ordner `custom_components/rehau_local` in das HA-Konfigurationsverzeichnis kopie
 
 Getestet mit HA Core 2026.12.3, HA OS 18.4 und Firmware `2.7.2 $3100.1021 2 19` (RC2/RC3). Marketplace-Installation, Übernahme der bestehenden Konfiguration sowie Neueinrichtung mit IP-Adresse und Sensorwerten wurden für 0.1.0 auf der Testinstallation bestätigt. Keine externen Python-Pakete erforderlich.
 
-Die Integration ist kostenlos und quelloffen (MIT). Das Icon 04 liegt im Integrationsordner unter `brand/`. Die öffentliche Marketplace-Kataloglistung steht noch aus.
+Die Integration ist kostenlos und quelloffen (MIT). Das Icon 04 liegt im Integrationsordner unter `brand/`. Die öffentliche Katalogaufnahme von 0.1.0 wurde bestätigt.
+
+## IP-Adresse nachträglich ändern
+Unter Einstellungen → Geräte & Dienste → REHAU → Menü des Eintrags → Neu konfigurieren. Neue IP und unabhängig geprüfte LPRG-Gerätekennung eingeben und bestätigen. Die Kennung muss in beiden Statusfeldern übereinstimmen; bei einem bereits gebundenen Eintrag muss sie gleich bleiben. Die vorhandene HA-Identität bleibt unverändert. Kein Schreibzugriff bei der Rekonfiguration. Bei Reload-Fehler bleibt die neue geprüfte Adresse gespeichert; Integration erneut laden, nicht entfernen. Siehe die unten erläuterten Grenzen.
+
+Die LPRG-Kennung ist eine dokumentierte Gerätekennung, keine MAC-Adresse und kein kryptografischer Identitätsnachweis. Unabhängig anhand bisher bestätigter Geräteinformationen prüfen. Die historische IP bleibt als Unique ID reserviert; Eintrag nicht löschen, um sie freizugeben. Der Duplikatschutz umfasst bekannte Hosts und Kennungen, nicht unbekannte oder nicht erreichbare ungebundene Altgeräte. Einträge ohne bestätigte Kennung bleiben kompatibel, können aber ohne passende Kennung nicht sicher rekonfiguriert werden. Nach Möglichkeit DHCP-Reservierung verwenden. Für 0.1.1 wurden keine realen Geräte-Schreibbefehle getestet. Die finale VirtualBox-Simulatorabnahme von 0.1.1 bestätigte 23 erhaltene Entitäten, je neun Registry-Prüfungen mit beiden IP-Adressen, den Hin-/Rückwechsel, die Ablehnung einer belegten IP bei zwei unterschiedlichen Simulatoridentitäten sowie unveränderte Registry-/Konfigurationsprüfsummen beider Testeinträge und den angezeigten Druckverlauf. 96 Integrations- und 12 separate Simulatortests bestanden. Die Simulatortests belegen weder neue reale Geräte-Schreibtests noch eine lückenlose Messwertaufzeichnung.
