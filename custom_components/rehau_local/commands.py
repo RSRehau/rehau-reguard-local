@@ -7,7 +7,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, ProxyHandler, build_opener
 import math
 import time
-from .api import local_address, snapshot, get, parse_control, NoRedirect, _host_state
+from .api import local_address, snapshot, get, parse_control, NoRedirect, _host_state, require_identity, status_values
 from .settings import KEYS, parse
 
 FIRMWARE = "2.7.2 $3100.1021 2 19"
@@ -89,12 +89,13 @@ def _post(host, path, payload):
     finally:
         state["last"] = time.monotonic()
 
-def execute(host, action, desired):
+def execute(host, action, desired, expected_identity=None):
     host = str(local_address(host))
     state = _host_state(host)
     with state["lock"]:
         try:
             before = snapshot(host, partial=True)
+            require_identity(before, expected_identity)
             plan = _plan(before, action, desired)
         except Exception as err:
             raise CommandError(f"Vorprüfung: {err}; kein Schreibbefehl.") from err
@@ -105,6 +106,8 @@ def execute(host, action, desired):
             # A concurrent app update before sending aborts instead of being overwritten.
             if parse(get(host,"/configure.html")) != (before["configuration"], []) or parse_control(get(host,"/control.html")) != before["control"]:
                 raise CommandError("Gerätezustand wurde vor dem Senden geändert.")
+            if expected_identity:
+                require_identity({"status_values": status_values(host)}, expected_identity)
         except Exception as err:
             raise CommandError(f"Letzte Vorprüfung: {err}; kein Schreibbefehl.") from err
         try:
@@ -121,6 +124,7 @@ def execute(host, action, desired):
             time.sleep(delay)
             try:
                 after = snapshot(host,partial=True)
+                require_identity(after, expected_identity)
                 c,g,s = _validate(after, allow_deact_transition=is_deact)
                 last = (f"control={c}; config.deact={g['deact']}; "
                         f"deactime={g['deactime']}; Fehlercode={s.get('fehlercode')}; "

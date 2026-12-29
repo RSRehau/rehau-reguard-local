@@ -7,14 +7,35 @@
         "data": {
           "host": "Local IPv4 address"
         }
+      },
+      "reconfigure": {
+        "title": "Change IP address",
+        "description": "Same physical device only. Verify its LPRG identifier independently using device records, app or previous status. Existing entities and options are preserved. No device write commands.",
+        "data": {
+          "host": "New local IPv4 address",
+          "device_identity": "Verified LPRG device identifier",
+          "confirm_identity": "I independently verified this is the same physical device"
+        }
       }
     },
     "error": {
       "invalid_host": "Invalid private IPv4 address.",
-      "cannot_connect": "Unable to read device."
+      "cannot_connect": "Unable to read device.",
+      "host_in_use": "IP in use or reserved as a legacy unique ID.",
+      "device_in_use": "Device identifier already assigned to another entry.",
+      "invalid_identity": "Invalid or different device identifier.",
+      "identity_mismatch": "Device identifier missing or does not match.",
+      "confirmation_required": "Confirm independent device identity verification.",
+      "incomplete_device": "Incomplete device response."
     },
     "abort": {
-      "already_configured": "Already configured."
+      "already_configured": "Already configured.",
+      "configuration_changed": "Entry changed in the meantime. Open the dialog again.",
+      "old_identity_mismatch": "Identifier conflicts with previously observed device. No change.",
+      "no_change": "No change required.",
+      "reconfigure_successful": "IP and device identity saved. Integration reloaded.",
+      "reload_failed": "New IP and identity saved, reload failed. Check and reload integration; do not delete.",
+      "save_failed": "Unable to save. Previous configuration unchanged."
     }
   },
   "options": {

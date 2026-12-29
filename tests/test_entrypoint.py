@@ -95,3 +95,18 @@ class EntrypointTests(unittest.IsolatedAsyncioTestCase):
         for v in (False,1,"true",None):
             with self.assertRaises(Error):self.mod.require_confirmation(v)
         self.assertTrue(self.mod.require_confirmation(True))
+
+    async def test_stale_host_rejects(self):
+        self.c.rehau_host=test_release.HOST; self.entry.data["host"]="192.168.250.43"
+        with self.assertRaises(Error): await self.run_action()
+        self.hass.async_add_executor_job.assert_not_awaited()
+    async def test_stale_identity_rejects(self):
+        self.c.rehau_identity="LPRG000000001"; self.entry.data["device_identity"]="LPRG000000002"
+        with self.assertRaises(Error): await self.run_action()
+        self.hass.async_add_executor_job.assert_not_awaited()
+    async def test_new_host_identity_passed(self):
+        self.c.rehau_host="192.168.250.43"; self.c.rehau_identity="LPRG000000001"
+        self.entry.data={"host":"192.168.250.43","device_identity":"LPRG000000001"}
+        await self.run_action()
+        self.hass.async_add_executor_job.assert_awaited_once_with(self.mod.execute,"192.168.250.43","set_valve","Offen","LPRG000000001")
+

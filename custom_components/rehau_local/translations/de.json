@@ -7,14 +7,35 @@
         "data": {
           "host": "Lokale IPv4-Adresse"
         }
+      },
+      "reconfigure": {
+        "title": "IP-Adresse ändern",
+        "description": "Nur dasselbe physische Gerät: Gerätekennung unabhängig anhand Geräteunterlagen, App oder bisherigem Status prüfen. Sie beginnt mit LPRG. Die bisherigen Entitäten und Optionen bleiben erhalten. Keine Geräte-Schreibbefehle.",
+        "data": {
+          "host": "Neue lokale IPv4-Adresse",
+          "device_identity": "Bestätigte LPRG-Gerätekennung",
+          "confirm_identity": "Ich habe dasselbe physische Gerät unabhängig geprüft"
+        }
       }
     },
     "error": {
       "invalid_host": "Ungültige private IPv4-Adresse.",
-      "cannot_connect": "Gerät nicht lesbar."
+      "cannot_connect": "Gerät nicht lesbar.",
+      "host_in_use": "IP belegt oder als alte Unique ID reserviert.",
+      "device_in_use": "Gerätekennung bereits einem anderen Eintrag zugeordnet.",
+      "invalid_identity": "Ungültige oder abweichende Gerätekennung.",
+      "identity_mismatch": "Gerätekennung fehlt oder stimmt nicht überein.",
+      "confirmation_required": "Bitte unabhängige Identitätsprüfung bestätigen.",
+      "incomplete_device": "Geräteantwort unvollständig."
     },
     "abort": {
-      "already_configured": "Bereits eingerichtet."
+      "already_configured": "Bereits eingerichtet.",
+      "configuration_changed": "Eintrag wurde zwischenzeitlich geändert. Dialog neu öffnen.",
+      "old_identity_mismatch": "Kennung widerspricht dem bisher gelesenen Gerät. Keine Änderung.",
+      "no_change": "Keine Änderung erforderlich.",
+      "reconfigure_successful": "IP und Gerätekennung gespeichert. Integration neu geladen.",
+      "reload_failed": "Neue IP und Kennung gespeichert, Neuladen fehlgeschlagen. Integration prüfen und erneut laden; nicht löschen.",
+      "save_failed": "Speichern fehlgeschlagen. Bisherige Konfiguration unverändert."
     }
   },
   "options": {

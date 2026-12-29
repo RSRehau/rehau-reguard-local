@@ -14,3 +14,6 @@ In einem separaten, ausdrücklich freigegebenen Versuch mögliche Cloud-Übersch
 
 ## Sicherheits- und Kompatibilitätsgrenzen
 Firmware 2.7.2 $3100.1021 2 19; andere Firmware nur lesend, sofern interpretierbar. Reale Tests: RC2 Ventil in beiden Modi, RC3 temporäre Deaktivierung und Reaktivierung in beiden Modi. Kein vollständiger realer Zeitablauftest. Keine Herstellerfreigabe, keine Garantie der Schutzwirkung. Herstellerreferenz: https://www.rehau.com/downloads/796562/re-guard.pdf
+
+## IP-Rekonfiguration ab 0.1.1
+Die dokumentierte LPRG-Kennung (beide Statusfelder, LPRG plus neun Ziffern) ist keine kryptografische Authentifizierung. Altgeräte ohne passende Felder bleiben lesbar, sichere Rekonfiguration ist dann nicht möglich. Die alte IP bleibt als historische Unique ID reserviert. Falls Reload fehlschlägt, neue geprüfte Adresse behalten und Integration erneut laden. Keine automatische Rückkehr auf alte IP.

@@ -4,6 +4,7 @@ from urllib.request import HTTPRedirectHandler,ProxyHandler,Request,build_opener
 from urllib.error import URLError
 from threading import RLock,Lock
 import time
+import re
 from ipaddress import IPv4Address, IPv4Network
 from .settings import parse,KEYS
 READ_ONLY_PATHS=frozenset({"/status.html","/control.html","/configure.html"})
@@ -110,11 +111,23 @@ class TableParser(HTMLParser):
                 if key in self.data:self.duplicates.add(key)
                 self.data[key]=self.row[1]
             self.row=None;self.cell=None
+def valid_identity(value):
+    """Only the documented LPRG device identifier, not a MAC address."""
+    return isinstance(value, str) and re.fullmatch(r"LPRG[0-9]{9}", value) is not None
+
+def require_identity(data, expected):
+    if expected and data.get("status_values", {}).get("device_identity") != expected:
+        raise ValueError("REHAU device identity missing or different")
+
 def status_values(host):
     p=TableParser();p.feed(get(host,"/status.html"));p.close()
     keys={"total consumption":"gesamtverbrauch","flow":"durchfluss","pressure":"druck","temperature":"temperatur","last error code":"fehlercode","system event code":"ereigniscode","backup battery level":"backup_batterie","fw version":"firmware"}
     status={v:p.data[k] for k,v in keys.items() if k in p.data and k not in p.duplicates}
     if not all(k in status for k in ("gesamtverbrauch","durchfluss","druck","temperatur","fehlercode","ereigniscode")):raise ValueError("Status page incomplete")
+    name, mac_label = p.data.get("device name"), p.data.get("mac address")
+    if (valid_identity(name) and name == mac_label
+            and not {"device name", "mac address"} & p.duplicates):
+        status["device_identity"] = name
     return status
 
 def snapshot(host,partial=False):
